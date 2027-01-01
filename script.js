@@ -1,6 +1,7 @@
 const DEFAULT_ADMIN_PASSWORD = "smartcell123";
 const ADMIN_WA_NUMBER = "6285879200156";
-
+const GOOGLE_SHEET_API_URL =
+  "https://script.google.com/macros/s/AKfycbwUN-1t6Z_tsMAdCbsF73Vav4fHb9lxi3fFi068e94EvOTnsizvq_f0lNSqWCktMgpwLA/exec";
 const STORAGE_KEYS = {
   SETTINGS: "smartcell_settings_v8",
   TARIFFS: "smartcell_tariffs_v8",
