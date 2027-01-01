@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kalkulator & Form Pemesanan | SMART CELL</title>
+    <link rel="preconnect" href="https://googleapis.com" />
+    <link rel="preconnect" href="https://gstatic.com" crossorigin />
+    <link href="https://googleapis.com" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="bg-grid-pattern"></div>
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+
+    <header class="navbar">
+      <div class="container nav-content">
+        <a href="index.html" class="brand">
+          <div class="brand-icon">🤖</div>
+          <div>
+            <span class="brand-title">SMART CELL</span>
+            <span class="brand-subtitle">Solusi Kebutuhan Digital Anda</span>
+          </div>
+        </a>
+
+        <nav class="nav-links">
+          <a href="index.html">Beranda</a>
+          <a href="layanan.html" class="active">Kalkulator & Order</a>
+          <a href="stempel.html">Kartu Stempel</a>
+          <a href="riwayat.html">Riwayat & FAQ</a>
+          <a href="dashboard.html" class="nav-admin-link">🔒 Dashboard</a>
+        </nav>
+
+        <!-- Tombol Chat WA di Navbar (baris 33-38) -->
+        <a
+          href="#wa"
+          onclick="
+            openWaLink('Halo min, saya mau tanya layanan SMART CELL');
+            return false;
+          "
+          class="btn-nav-wa"
+          >💬 Chat WA</a
+        >
+      </div>
+    </header>
+
+    <main class="container page-content">
+      <div class="page-header anim-entry">
+        <span class="eyebrow">TRANSAKSI CEPAT & TRANSPARAN</span>
+        <h1>Kalkulator & Form Pemesanan</h1>
+        <p>
+          Pilih layanan sesuai kebutuhan Anda, isi data tujuan dan nama pemesan,
+          lalu kirim langsung ke WhatsApp Admin.
+        </p>
+      </div>
+
+      <div class="single-col-wrapper anim-entry" style="--delay: 0.1s">
+        <div class="spotlight-card">
+          <div class="category-tabs" id="categoryTabs">
+            <button type="button" class="tab-btn active" data-tab="pulsa">
+              📱 Pulsa
+            </button>
+            <button type="button" class="tab-btn" data-tab="kuota">
+              🌐 Paket Data
+            </button>
+            <button type="button" class="tab-btn" data-tab="ewallet">
+              💳 E-Wallet
+            </button>
+            <button type="button" class="tab-btn" data-tab="transfer">
+              🏦 Transfer Bank
+            </button>
+            <button type="button" class="tab-btn" data-tab="pln_game">
+              ⚡ PLN & Game
+            </button>
+          </div>
+
+          <div class="input-grid">
+            <div class="form-group">
+              <label for="providerSelect" id="providerLabel"
+                >PILIH OPERATOR PULSA</label
+              >
+              <select id="providerSelect" class="form-control"></select>
+            </div>
+
+            <div class="form-group">
+              <label for="targetInput" id="targetLabel"
+                >NOMOR / NO. REKENING TUJUAN</label
+              >
+              <input
+                type="text"
+                id="targetInput"
+                class="form-control"
+                placeholder="Contoh: 081234567890"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="input-grid">
+            <div class="form-group">
+              <label for="customerNameInput"
+                >ATAS NAMA PEMESAN (Nama + Keterangan)</label
+              >
+              <input
+                type="text"
+                id="customerNameInput"
+                class="form-control"
+                placeholder="Contoh: nama (tetangga), nama (teman)"
+                required
+              />
+            </div>
+
+            <!-- Dropdown Metode Pembayaran (baris 84-99) -->
+            <div class="form-group">
+              <label for="paymentMethodSelect">METODE PEMBAYARAN</label>
+              <select id="paymentMethodSelect" class="form-control">
+                <option value="Mampir ke Rumah (Tunai)">
+                  Mampir ke Rumah (Tunai)
+                </option>
+                <option value="TF (Transfer Bank)">TF (Transfer Bank)</option>
+                <option value="E-Wallet (DANA / OVO / GoPay / ShopeePay)">
+                  E-Wallet (DANA / OVO / GoPay / ShopeePay)
+                </option>
+                <option value="QRIS">QRIS</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="freeAmountInput">NOMINAL TRANSAKSI (ANGKA)</label>
+            <div class="currency-input-wrapper">
+              <span class="currency-prefix">Rp</span>
+              <input
+                type="number"
+                id="freeAmountInput"
+                class="form-control currency-input"
+                placeholder="50000"
+                min="1000"
+                step="1000"
+                value="50000"
+              />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <div class="quick-chips">
+              <button type="button" class="chip-btn" data-add="10000">
+                + 10rb
+              </button>
+              <button type="button" class="chip-btn" data-add="20000">
+                + 20rb
+              </button>
+              <button type="button" class="chip-btn" data-add="50000">
+                + 50rb
+              </button>
+              <button type="button" class="chip-btn" data-add="100000">
+                + 100rb
+              </button>
+              <button type="button" class="chip-btn" data-add="200000">
+                + 200rb
+              </button>
+              <button
+                type="button"
+                class="chip-btn chip-reset"
+                id="resetAmountBtn"
+              >
+                ↺ Reset
+              </button>
+            </div>
+          </div>
+
+          <div class="summary-box">
+            <div class="summary-row">
+              <span>Nominal Transaksi</span>
+              <strong id="summaryAmount">Rp 50.000</strong>
+            </div>
+            <div class="summary-row">
+              <span>Biaya Admin SMART CELL</span>
+              <strong id="summaryAdmin" class="text-gold">Rp 2.000</strong>
+            </div>
+            <div class="summary-row">
+              <span>Status Kartu Stempel</span>
+              <strong class="text-accent"
+                >⏳ +1 Stempel (Masuk setelah dikonfirmasi Admin)</strong
+              >
+            </div>
+            <div class="summary-divider"></div>
+            <div class="summary-total">
+              <span>Total yang Harus Dibayar</span>
+              <strong id="summaryTotal" class="gradient-text">Rp 52.000</strong>
+            </div>
+          </div>
+
+          <button type="button" id="orderBtn" class="btn-whatsapp">
+            <span class="btn-title">💬 Kirim Pesanan ke WA Admin →</span>
+            <span class="btn-sub"
+              >Otomatis membuka WhatsApp Web / Aplikasi WA
+              (0858-7920-0156)</span
+            >
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-grid">
+        <div>
+          <div class="brand">
+            <div class="brand-icon">🤖</div>
+            <span class="brand-title">SMART CELL</span>
+          </div>
+          <p class="footer-desc">
+            Solusi kebutuhan digital Anda: Pulsa semua operator, paket data,
+            token listrik PLN, top up game, e-wallet, dan transfer bank.
+          </p>
+        </div>
+        <div>
+          <h4>Info Konter & Hubungi Admin</h4>
+          <ul class="footer-list">
+            <li>📍 Lokasi: <strong>Kab. Kudus, Jawa Tengah</strong></li>
+            <li>⏰ Jam Operasional: <strong>07.00 – 22.00 WIB</strong></li>
+            <li>
+              📱 WhatsApp Admin:
+              <a
+                href="https://wa.me"
+                target="_blank"
+                rel="noopener"
+                style="color: #34d399; font-weight: 700"
+                >0858-7920-0156</a
+              >
+            </li>
+          </ul>
+        </div>
+        <div>
+          <h4>Menu Halaman</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="layanan.html">Kalkulator & Order</a></li>
+            <li><a href="stempel.html">Kartu Stempel</a></li>
+            <li><a href="riwayat.html">Riwayat & FAQ</a></li>
+            <li><a href="dashboard.html">Dashboard Admin</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>
+          © 2027 <strong>SMART CELL</strong> • Transaksi Aman • Cepat •
+          Terpercaya.
+        </p>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

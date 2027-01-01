@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Riwayat & FAQ | SMART CELL</title>
+    <link rel="preconnect" href="https://googleapis.com" />
+    <link rel="preconnect" href="https://gstatic.com" crossorigin />
+    <link href="https://googleapis.com" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="bg-grid-pattern"></div>
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+
+    <header class="navbar">
+      <div class="container nav-content">
+        <a href="index.html" class="brand">
+          <div class="brand-icon">🤖</div>
+          <div>
+            <span class="brand-title">SMART CELL</span>
+            <span class="brand-subtitle">Solusi Kebutuhan Digital Anda</span>
+          </div>
+        </a>
+
+        <nav class="nav-links">
+          <a href="index.html">Beranda</a>
+          <a href="layanan.html">Kalkulator & Order</a>
+          <a href="stempel.html">Kartu Stempel</a>
+          <a href="riwayat.html" class="active">Riwayat & FAQ</a>
+          <a href="dashboard.html" class="nav-admin-link">🔒 Dashboard</a>
+        </nav>
+
+        <a
+          href="#chat-wa"
+          onclick="
+            openWaLink('Halo min, saya mau tanya layanan SMART CELL');
+            return false;
+          "
+          class="btn-nav-wa"
+          >💬 Chat WA</a
+        >
+      </div>
+    </header>
+
+    <main class="container page-content">
+      <div class="page-header anim-entry">
+        <span class="eyebrow">TRANSPARANSI & BANTUAN</span>
+        <h1>Riwayat Transaksi & Tanya Jawab</h1>
+        <p>
+          Update transaksi terkonfirmasi terbaru (nama pelanggan disensor demi
+          privasi) serta pertanyaan umum layanan SMART CELL.
+        </p>
+      </div>
+
+      <section class="section-spacer anim-entry" style="--delay: 0.1s">
+        <h2 class="sub-heading">Riwayat Transaksi Terakhir</h2>
+        <div class="history-list" id="publicHistoryList"></div>
+      </section>
+
+      <section class="section-spacer anim-entry" style="--delay: 0.15s">
+        <h2 class="sub-heading">Pertanyaan Umum (FAQ)</h2>
+        <div class="faq-list">
+          <div class="spotlight-card faq-item active">
+            <button type="button" class="faq-question">
+              <span>Berapa lama proses transaksi sampai masuk?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>
+                Rata-rata <strong>1–3 menit</strong> setelah pembayaran
+                dikonfirmasi Admin. Setiap transaksi yang berhasil langsung
+                mendapatkan bukti struk resmi atau nomor SN/Token yang valid.
+              </p>
+            </div>
+          </div>
+
+          <div class="spotlight-card faq-item">
+            <button type="button" class="faq-question">
+              <span>Bagaimana cara kerja Kartu Stempel Digital?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>
+                <strong>Tanpa minimal pembelian!</strong> Setiap 1x transaksi
+                yang telah dikonfirmasi Admin berhak mendapatkan 1 stempel
+                berdasarkan format <strong>Nama (Alamat / Keterangan)</strong>.
+                Setelah terkumpul 10 stempel, Anda bisa menukarnya dengan
+                <strong>Gratis Biaya Admin</strong>.
+              </p>
+            </div>
+          </div>
+
+          <div class="spotlight-card faq-item">
+            <button type="button" class="faq-question">
+              <span>Metode pembayaran apa saja yang diterima?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>
+                Bisa bayar <strong>Tunai (Mampir ke Rumah)</strong>, atau
+                transfer melalui BSI, BCA, BRI, Mandiri, BNI, QRIS, DANA, OVO,
+                GoPay, dan ShopeePay.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="anim-entry" style="--delay: 0.2s">
+        <div class="spotlight-card">
+          <div class="card-header">
+            <h3>MASIH ADA PERTANYAAN? TANYA LANGSUNG KE ADMIN</h3>
+            <span class="badge-pill">Respon Cepat</span>
+          </div>
+          <p class="admin-desc">
+            Tulis pertanyaan atau tanyakan harga paket data/nominal tertentu di
+            bawah ini. Pesan akan langsung masuk ke WhatsApp Admin SMART CELL.
+          </p>
+          <form id="publicAskForm" class="ask-wa-form">
+            <div class="input-grid">
+              <div class="form-group">
+                <label for="askNameInput">Nama Anda</label>
+                <input
+                  type="text"
+                  id="askNameInput"
+                  class="form-control"
+                  placeholder="Contoh: Siti (RT 02) / Budi (Umum)"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label for="askTopicSelect">Topik Pertanyaan</label>
+                <select id="askTopicSelect" class="form-control">
+                  <option value="Tanya Harga Paket Kuota / Pulsa">
+                    Tanya Harga Paket Kuota / Pulsa
+                  </option>
+                  <option value="Tanya Ketersediaan Saldo / Transfer">
+                    Tanya Ketersediaan Saldo / Transfer
+                  </option>
+                  <option value="Tanya Kartu Stempel & Klaim Hadiah">
+                    Tanya Kartu Stempel & Klaim Hadiah
+                  </option>
+                  <option value="Pertanyaan / Komentar Lainnya">
+                    Pertanyaan / Komentar Lainnya
+                  </option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="askMessageInput">Isi Pertanyaan atau Komentar</label>
+              <textarea
+                id="askMessageInput"
+                class="form-control"
+                rows="3"
+                placeholder="Ketik pertanyaan atau komentar Anda di sini..."
+                required
+              ></textarea>
+            </div>
+            <button type="submit" class="btn-whatsapp">
+              <span class="btn-title"
+                >💬 Kirim Pertanyaan ke WhatsApp Admin →</span
+              >
+              <span class="btn-sub"
+                >Terhubung langsung ke WA Admin (0858-7920-0156)</span
+              >
+            </button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-grid">
+        <div>
+          <div class="brand">
+            <div class="brand-icon">🤖</div>
+            <span class="brand-title">SMART CELL</span>
+          </div>
+          <p class="footer-desc">
+            Solusi kebutuhan digital Anda: Pulsa semua operator, paket data,
+            token listrik PLN, top up game, e-wallet, dan transfer bank.
+          </p>
+        </div>
+        <div>
+          <h4>Info Konter & Hubungi Admin</h4>
+          <ul class="footer-list">
+            <li>📍 Lokasi: <strong>Kab. Kudus, Jawa Tengah</strong></li>
+            <li>⏰ Jam Operasional: <strong>07.00 – 22.00 WIB</strong></li>
+            <li>
+              📱 WhatsApp Admin:
+              <a
+                href="https://wa.me"
+                target="_blank"
+                rel="noopener"
+                style="color: #34d399; font-weight: 700"
+                >0858-7920-0156</a
+              >
+            </li>
+          </ul>
+        </div>
+        <div>
+          <h4>Menu Halaman</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="layanan.html">Kalkulator & Order</a></li>
+            <li><a href="stempel.html">Kartu Stempel</a></li>
+            <li><a href="riwayat.html">Riwayat & FAQ</a></li>
+            <li><a href="dashboard.html">Dashboard Admin</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>
+          © 2027 <strong>SMART CELL</strong> • Transaksi Aman • Cepat •
+          Terpercaya.
+        </p>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Beranda | SMART CELL — Solusi Kebutuhan Digital Anda</title>
+    <link rel="preconnect" href="https://googleapis.com" />
+    <link rel="preconnect" href="https://gstatic.com" crossorigin />
+    <link href="https://googleapis.com" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="bg-grid-pattern"></div>
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+      <div class="container nav-content">
+        <a href="index.html" class="brand">
+          <div class="brand-icon">🤖</div>
+          <div>
+            <span class="brand-title">SMART CELL</span>
+            <span class="brand-subtitle">Solusi Kebutuhan Digital Anda</span>
+          </div>
+        </a>
+
+        <nav class="nav-links">
+          <a href="index.html" class="active">Beranda</a>
+          <a href="layanan.html">Kalkulator & Order</a>
+          <a href="stempel.html">Kartu Stempel</a>
+          <a href="riwayat.html">Riwayat & FAQ</a>
+          <a href="dashboard.html" class="nav-admin-link">🔒 Dashboard</a>
+        </nav>
+
+        <a
+          href="#chat-wa"
+          onclick="
+            openWaLink('Halo min, saya mau tanya layanan SMART CELL');
+            return false;
+          "
+          class="btn-nav-wa"
+          >💬 Chat WA</a
+        >
+      </div>
+    </header>
+
+    <!-- KONTEN BERANDA -->
+    <main class="container page-content">
+      <div class="live-status-bar anim-entry">
+        <div class="status-pill-box" id="storeStatusIndicator">
+          <span class="status-dot dot-green" id="storeStatusDot"></span>
+          <div>
+            <span class="status-meta">STATUS KONTER</span>
+            <strong id="storeStatusText">TOKO BUKA</strong>
+          </div>
+        </div>
+
+        <div class="status-pill-box" id="saldoStatusIndicator">
+          <span class="status-dot dot-green" id="saldoStatusDot"></span>
+          <div>
+            <span class="status-meta">STATUS SALDO</span>
+            <strong id="saldoStatusText">SALDO MASIH</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-grid anim-entry" style="--delay: 0.08s">
+        <div class="spotlight-card hero-profile-card">
+          <div class="profile-top">
+            <div class="avatar-ring">
+              <div class="robot-avatar-box" aria-label="Robot Admin Smart Cell">
+                <svg viewBox="0 0 100 100" width="60" height="60" fill="none">
+                  <rect
+                    x="47"
+                    y="6"
+                    width="6"
+                    height="12"
+                    rx="3"
+                    fill="#34d399"
+                  />
+                  <circle cx="50" cy="6" r="5" fill="#38bdf8" />
+                  <rect
+                    x="20"
+                    y="20"
+                    width="60"
+                    height="46"
+                    rx="16"
+                    fill="#0f172a"
+                    stroke="#34d399"
+                    stroke-width="4"
+                  />
+                  <rect
+                    x="12"
+                    y="34"
+                    width="6"
+                    height="18"
+                    rx="3"
+                    fill="#38bdf8"
+                  />
+                  <rect
+                    x="82"
+                    y="34"
+                    width="6"
+                    height="18"
+                    rx="3"
+                    fill="#38bdf8"
+                  />
+                  <rect
+                    x="28"
+                    y="30"
+                    width="44"
+                    height="22"
+                    rx="10"
+                    fill="#1e293b"
+                  />
+                  <circle cx="40" cy="41" r="5" fill="#34d399" />
+                  <circle cx="60" cy="41" r="5" fill="#34d399" />
+                  <path
+                    d="M42 56 Q50 61 58 56"
+                    stroke="#38bdf8"
+                    stroke-width="3"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    d="M30 72 C30 68 70 68 70 72 L76 90 L24 90 Z"
+                    fill="#10b981"
+                  />
+                  <rect
+                    x="40"
+                    y="76"
+                    width="20"
+                    height="8"
+                    rx="4"
+                    fill="#070b14"
+                  />
+                </svg>
+              </div>
+              <span class="verified-badge">✓</span>
+            </div>
+            <div class="profile-info-wrap">
+              <span class="tag-official"
+                >⚡ MUDAH • CEPAT • AMAN • TERPERCAYA</span
+              >
+              <h2 class="profile-name">SMART CELL</h2>
+              <p class="role-text">
+                Pulsa • Paket Data • Token PLN • E-Wallet • Transfer Bank • Top
+                Up Game
+              </p>
+            </div>
+          </div>
+
+          <h1 class="hero-title">
+            Transaksi Amanah, Langsung Diproses
+            <span class="gradient-text">1–3 Menit</span>
+          </h1>
+          <p class="hero-desc">
+            Melayani kebutuhan digital harian dengan harga terjangkau, proses
+            kilat, dan pelayanan ramah. Bisa mampir langsung ke rumah atau order
+            online lewat WhatsApp.
+          </p>
+
+          <div class="hero-cta-group">
+            <a href="layanan.html" class="btn-primary"
+              >🧮 Hitung & Order Sekarang</a
+            >
+            <a href="stempel.html" class="btn-secondary"
+              >🎁 Cek Kartu Stempel</a
+            >
+          </div>
+
+          <div class="mini-stats">
+            <div class="mini-stat-item">
+              <span class="stat-num">2.500+</span>
+              <span class="stat-lbl">Transaksi</span>
+            </div>
+            <div class="mini-stat-item">
+              <span class="stat-num text-gold">4.9 ★</span>
+              <span class="stat-lbl">Rating</span>
+            </div>
+            <div class="mini-stat-item">
+              <span class="stat-num text-accent">100%</span>
+              <span class="stat-lbl">Amanah</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="spotlight-card">
+          <div class="card-header">
+            <h3>DAFTAR TARIF ADMIN SMART CELL</h3>
+            <span class="badge-pill">Resmi</span>
+          </div>
+
+          <div class="tariff-rows" id="homeTariffList"></div>
+
+          <div class="bank-section">
+            <p class="small-label">Operator, Bank & E-Wallet yang Didukung:</p>
+            <div class="bank-pills">
+              <span>Telkomsel</span><span>Indosat</span><span>XL Axiata</span>
+              <span>Tri (3)</span><span>Smartfren</span><span>Axis</span>
+              <span>DANA</span><span>OVO</span><span>GoPay</span>
+              <span>ShopeePay</span><span>LinkAja</span><span>BRI</span>
+              <span>BCA</span><span>Mandiri</span><span>BNI</span
+              ><span>BSI</span><span>QRIS</span>
+            </div>
+          </div>
+
+          <div class="promo-banner">
+            <span>🎁</span>
+            <p>
+              <strong>Kartu Stempel Tanpa Minimal:</strong> Setiap 1x transaksi
+              terkonfirmasi dapat 1 Stempel. Kumpulkan 10 stempel gratis biaya
+              admin!
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="bento-features anim-entry" style="--delay: 0.15s">
+        <div class="spotlight-card bento-item">
+          <div class="bento-icon icon-emerald">⚡</div>
+          <h3>Proses Cepat 1–3 Menit</h3>
+          <p>
+            Setelah pembayaran diterima, pulsa, paket data, token listrik, atau
+            transfer langsung diproses seketika.
+          </p>
+        </div>
+        <div class="spotlight-card bento-item">
+          <div class="bento-icon icon-blue">🛡️</div>
+          <h3>Struk & SN Resmi</h3>
+          <p>
+            Setiap transaksi dilengkapi bukti resi transfer, nomor SN pulsa,
+            atau token listrik PLN yang valid.
+          </p>
+        </div>
+        <div class="spotlight-card bento-item">
+          <div class="bento-icon icon-gold">🎮</div>
+          <h3>Layanan Digital Lengkap</h3>
+          <p>
+            Tersedia Pulsa Semua Operator, Kuota Internet, Token PLN, Top Up
+            Game, E-Wallet, & Transfer Semua Bank.
+          </p>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-grid">
+        <div>
+          <div class="brand">
+            <div class="brand-icon">🤖</div>
+            <span class="brand-title">SMART CELL</span>
+          </div>
+          <p class="footer-desc">
+            Solusi kebutuhan digital Anda: Pulsa semua operator, paket data,
+            token listrik PLN, top up game, e-wallet, dan transfer bank.
+          </p>
+        </div>
+
+        <div>
+          <h4>Info Konter & Hubungi Admin</h4>
+          <ul class="footer-list">
+            <li>
+              📍 Lokasi: <strong>Kab. Kudus, Jawa Tengah</strong> (Bisa Mampir
+              ke Rumah / Order Online)
+            </li>
+            <li>⏰ Jam Operasional: <strong>07.00 – 22.00 WIB</strong></li>
+            <li>
+              📱 WhatsApp Admin:
+              <a
+                href="https://wa.me"
+                target="_blank"
+                rel="noopener"
+                style="color: #34d399; font-weight: 700"
+                >0858-7920-0156</a
+              >
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Menu Halaman</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="layanan.html">Kalkulator & Order</a></li>
+            <li><a href="stempel.html">Kartu Stempel</a></li>
+            <li><a href="riwayat.html">Riwayat & FAQ</a></li>
+            <li><a href="dashboard.html">Dashboard Admin</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>
+          © 2027 <strong>SMART CELL</strong> • Transaksi Aman • Cepat •
+          Terpercaya.
+        </p>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
